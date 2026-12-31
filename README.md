@@ -134,7 +134,7 @@ Everything above works on its own. These make the data faster and more complete,
 | Upgrade | Cost | What it adds |
 |---------|------|--------------|
 | Perplexity API key | ~$5 to start (prepaid credits) | Faster market data, comps, and neighborhood context |
-| Firecrawl API key | Free (500 credits, no card needed) | Reliable Redfin, Zillow, and county page scraping (those sites often block the built-in reader) |
+| Firecrawl API key | Free (1,000 credits a month, no card needed) | Reliable Redfin, Zillow, and county page scraping (those sites often block the built-in reader) |
 | Claude in Chrome extension | Free | Recommended (see above). Fills out county assessor and tax forms automatically |
 
 ### Upgrade A: Perplexity API Key
@@ -183,24 +183,20 @@ Firecrawl lets Claude scrape websites like Redfin, Zillow, and county tax record
 
 #### Free credits and adding money
 
-**You start with 500 free credits** — no credit card needed. One credit = one page scraped. Each property lookup uses about 5-10 credits (Redfin listing, tax records, etc.), so 500 credits gets you roughly 50-100 property lookups.
+**You get 1,000 free credits every month** — no credit card needed, and they refresh each month. One credit = one page scraped. Each property lookup uses about 5-10 credits (Redfin listing, tax records, etc.), so the free tier covers roughly 100-200 property lookups a month.
 
-When your free credits run out, you'll need to upgrade:
+Need more? Two ways (prices as of December 2026, check [firecrawl.dev/pricing](https://www.firecrawl.dev/pricing) for current ones):
 
-1. Go to [firecrawl.dev/app](https://www.firecrawl.dev/app) and click **"Upgrade"** or go to the billing section
-2. Pick a plan:
+- **Pay as you go:** add a card and buy credits when you need them. $5 buys 2,500 credits. No monthly fee.
+- **Monthly plan:**
 
    | Plan | Price | Credits/Month |
    |------|-------|---------------|
-   | Free | $0 | 500 one-time (not monthly) |
-   | Hobby | $9/month | 3,000/month |
-   | Standard | $47/month | 100,000/month |
+   | Free | $0 | 1,000 (refreshes monthly) |
+   | Hobby | $19/month ($16 if billed yearly) | 15,000 |
+   | Standard | $99/month ($83 if billed yearly) | 100,000 |
 
-   The **Hobby plan at $9/month** is more than enough for most wholesalers doing 10-20 property lookups per week.
-
-3. Enter your credit card and confirm
-
-**Heads up:** Free credits are a one-time allotment, not monthly. Once they're gone, they're gone. There's no pay-per-use option — you have to pick a monthly plan when you need more.
+At 10-20 lookups a week (about 200-800 credits a month), the free tier covers you. If you do run out, pay-as-you-go is cheaper than a plan until you're past about 8,500 credits a month.
 
 Save your API key somewhere — you'll paste it into a config file in Upgrade D.
 
@@ -522,7 +518,7 @@ Run `claude mcp list` in your terminal to see what's configured. If nothing show
 Make sure you're using Google Chrome (not Safari, Firefox, or Edge). The extension needs to be installed and enabled in Chrome's extension settings.
 
 **Firecrawl ran out of credits**
-The free tier gives you 500 one-time credits. Once they're used up, you'll need to upgrade to a paid plan at [firecrawl.dev/pricing](https://www.firecrawl.dev/pricing). Plans start at $9/month.
+The free tier gives you 1,000 credits a month, and they refresh each month. Need more before then? Add a card and buy credits as you go ($5 for 2,500), or pick a plan at [firecrawl.dev/pricing](https://www.firecrawl.dev/pricing).
 
 ---
 
