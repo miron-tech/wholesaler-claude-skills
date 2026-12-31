@@ -210,10 +210,12 @@ Save the file and restart Claude Code from inside that folder. The first time, C
 3. Copy the tools into your project folder. You need all four pieces: the skills, `CLAUDE.md`, the `_system` folder (report formatting + deal memory rules), and the `deals` folder (where your deal data is saved):
    ```bash
    mkdir -p ~/Documents/my-wholesale-deals
-   cp -r wholesaler-claude-skills/.claudeskills wholesaler-claude-skills/_system wholesaler-claude-skills/deals wholesaler-claude-skills/CLAUDE.md ~/Documents/my-wholesale-deals/
+   cp -r wholesaler-claude-skills/.claude wholesaler-claude-skills/_system wholesaler-claude-skills/deals wholesaler-claude-skills/CLAUDE.md ~/Documents/my-wholesale-deals/
    ```
 
    Already have a `CLAUDE.md` in that folder? Don't overwrite it. Paste the contents of ours at the bottom of yours instead.
+
+   The tools install as real Claude Code skills in `.claude/skills/`. Start Claude Code in the folder and type `/` to see them (`/property-recon` and the rest), or just ask in plain English and Claude picks the right one.
 
 ---
 

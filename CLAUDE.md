@@ -4,7 +4,7 @@
 AI-powered tools for real estate wholesalers. Give Claude an address and it pulls everything you need.
 
 ## First Step On Any Task
-1. Read `.claudeskills/start-here-SKILL.md` — it routes every request to the correct skill
+1. Read `.claude/skills/start-here/SKILL.md` — it routes every request to the correct skill
 2. Follow the skill's process and output format
 3. All output follows `_system/output-format.md` formatting rules
 4. All deal data follows `_system/deal-memory.md` persistence rules
@@ -27,13 +27,13 @@ AI-powered tools for real estate wholesalers. Give Claude an address and it pull
 
 | Skill | File | Use When |
 |-------|------|----------|
-| Start Here | `.claudeskills/start-here-SKILL.md` | First run, routing, pipeline status, "what should I do next" |
-| Property Recon | `.claudeskills/property-recon-SKILL.md` | You have an address and need the full picture — owner, value, taxes, liens, motivation score |
-| Comp Analyzer | `.claudeskills/comp-analyzer-SKILL.md` | You need comps, ARV, and a defensible number to make offers or build deal packages |
-| Rehab Estimator | `.claudeskills/rehab-estimator-SKILL.md` | You have a listing with photos and need repair cost estimates across 3 scenarios |
-| Creative Finance Structurer | `.claudeskills/creative-finance-SKILL.md` | A cash offer doesn't work — structure a subject-to, seller finance, lease option, or wrap |
-| Conversation Coach | `.claudeskills/conversation-coach-SKILL.md` | You need to know what to say to a seller based on their situation and objections |
-| Deal Stacker | `.claudeskills/deal-stacker-SKILL.md` | Rank your pipeline and know which deals to focus on this week |
+| Start Here | `.claude/skills/start-here/SKILL.md` | First run, routing, pipeline status, "what should I do next" |
+| Property Recon | `.claude/skills/property-recon/SKILL.md` | You have an address and need the full picture — owner, value, taxes, liens, motivation score |
+| Comp Analyzer | `.claude/skills/comp-analyzer/SKILL.md` | You need comps, ARV, and a defensible number to make offers or build deal packages |
+| Rehab Estimator | `.claude/skills/rehab-estimator/SKILL.md` | You have a listing with photos and need repair cost estimates across 3 scenarios |
+| Creative Finance Structurer | `.claude/skills/creative-finance/SKILL.md` | A cash offer doesn't work — structure a subject-to, seller finance, lease option, or wrap |
+| Conversation Coach | `.claude/skills/conversation-coach/SKILL.md` | You need to know what to say to a seller based on their situation and objections |
+| Deal Stacker | `.claude/skills/deal-stacker/SKILL.md` | Rank your pipeline and know which deals to focus on this week |
 
 ## Skill Chain
 ```
@@ -42,7 +42,7 @@ AI-powered tools for real estate wholesalers. Give Claude an address and it pull
 
 ## Routing
 
-The orchestrator (`start-here-SKILL.md`) handles all routing. Quick reference:
+The orchestrator (`.claude/skills/start-here/SKILL.md`) handles all routing. Quick reference:
 
 ```
 IF user provides an address → Check ./deals/ for existing data, then /property-recon
@@ -56,7 +56,7 @@ IF vague request → Show pipeline status, suggest highest-impact action
 ```
 
 ## Context Matrix
-Skills receive ONLY the data they need from prior skills. See `start-here-SKILL.md` for the full matrix. Key rule: selective context produces better output than dumping everything.
+Skills receive ONLY the data they need from prior skills. See `.claude/skills/start-here/SKILL.md` for the full matrix. Key rule: selective context produces better output than dumping everything.
 
 ## Deal Memory
 All deal data persists in `./deals/`. See `_system/deal-memory.md` for the full protocol:
