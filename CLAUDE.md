@@ -6,21 +6,23 @@ AI-powered tools for real estate wholesalers. Give Claude an address and it pull
 ## First Step On Any Task
 1. Read `.claude/skills/start-here/SKILL.md` — it routes every request to the correct skill
 2. Follow the skill's process and output format
-3. All output follows `_system/output-format.md` formatting rules
-4. All deal data follows `_system/deal-memory.md` persistence rules
+3. All output follows `.claude/skills/start-here/output-format.md` formatting rules
+4. All deal data follows `.claude/skills/start-here/deal-memory.md` persistence rules
 
 ## System Files
 | File | Purpose |
 |------|---------|
-| `_system/output-format.md` | Visual design system — character palette, section order, templates |
-| `_system/deal-memory.md` | Persistent state — how to read/write `./deals/` directory |
+| `.claude/skills/start-here/output-format.md` | Visual design system — character palette, section order, templates |
+| `.claude/skills/start-here/deal-memory.md` | Persistent state — how to read/write `./deals/` directory |
 
-## MCP Servers Recommended
+## Optional Upgrades (MCP Servers)
+
+Every skill runs on Claude Code's built-in web search and page reader. These make the data faster and deeper:
 
 | MCP Server | What It Powers | Required? |
 |------------|---------------|-----------|
-| **Perplexity** | Market data, neighborhood intel, property values | Recommended |
-| **Firecrawl** | Zillow/Redfin scraping, LLC lookups | Recommended |
+| **Perplexity** | Market data, neighborhood intel, property values | Optional |
+| **Firecrawl** | Zillow/Redfin scraping, LLC lookups | Optional |
 | **Claude in Chrome** | County assessor/trustee lookups (interactive forms) | Optional |
 
 ## Available Skills
@@ -59,7 +61,7 @@ IF vague request → Show pipeline status, suggest highest-impact action
 Skills receive ONLY the data they need from prior skills. See `.claude/skills/start-here/SKILL.md` for the full matrix. Key rule: selective context produces better output than dumping everything.
 
 ## Deal Memory
-All deal data persists in `./deals/`. See `_system/deal-memory.md` for the full protocol:
+All deal data persists in `./deals/`. See `.claude/skills/start-here/deal-memory.md` for the full protocol:
 - Per-deal folders with recon, rehab, comps, photos
 - Market profile cache by ZIP (reusable across deals)
 - County config cache (assessor URLs, form quirks)

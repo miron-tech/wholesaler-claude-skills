@@ -2,20 +2,22 @@
 
 Built by [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-readme), a local SEO agency for real estate investors and contractors.
 
-Give Claude an address. It pulls owner info, tax records, mortgage data, red flags, and a motivation score — all from public records, in under 2 minutes. No paid lookup tools needed.
+Give Claude an address. It pulls owner info, tax records, mortgage data, red flags, and a motivation score — all from public records, in under 2 minutes. No paid lookup tools or API keys needed.
 
 ---
 
-## What You'll Need Before Starting
+## What You'll Need
 
 | Requirement | Cost | Why |
 |-------------|------|-----|
 | [Claude Code](https://claude.com/code) | $20/month (Pro plan) | This is the AI that runs the tools |
-| [Perplexity API key](https://www.perplexity.ai/settings/api) | ~$5 to start (prepaid credits) | Pulls neighborhood data, comps, market context |
-| [Firecrawl API key](https://www.firecrawl.dev/) | Free (500 credits, no card needed) | Scrapes Redfin, Zillow, county records |
-| [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude-in-chrome/agkjboahgnlkpcanbedmmbgpnlihkiij) | Free | Fills out county assessor forms automatically (optional) |
+| [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude-in-chrome/agkjboahgnlkpcanbedmmbgpnlihkiij) | Free | Recommended. Looks up owners, taxes, and liens on county websites, which only work in a real browser |
 
-Total cost to get started: **~$25/month** (Claude Pro + a few dollars in Perplexity credits). Firecrawl and the Chrome extension are free.
+Total cost to start: **$20/month**. No API keys needed.
+
+**What you get with just Claude Code:** listing facts, price history, market data, and a rough ARV from built-in web search. Redfin, Zillow, and most county sites block the built-in reader, so owner, tax, and lien data needs the Chrome extension. Without it, Claude gives you the exact county link and what to search, and you look it up yourself.
+
+**Want faster, deeper data?** Two optional API keys plug in with no changes to the tools: Perplexity (~$5 prepaid) for market data and comps, and Firecrawl (free tier) for Redfin and Zillow pages. See [Optional Upgrades](#optional-upgrades) below.
 
 ---
 
@@ -56,13 +58,92 @@ Claude Code is a command-line tool that lets you talk to Claude inside your term
 
 ---
 
-## Step 2: Get Your Perplexity API Key
+## Step 2: Install the Wholesaler Tools
+
+Make a folder for your deals and start Claude Code inside it. Your deal data gets saved there.
+
+```bash
+mkdir -p ~/Documents/my-wholesale-deals
+cd ~/Documents/my-wholesale-deals
+claude
+```
+
+Inside Claude Code, run these two commands, one at a time:
+
+```
+/plugin marketplace add miron-tech/wholesaler-claude-skills
+/plugin install wholesaler@rankgrid-wholesaler
+```
+
+Restart Claude Code (type `/exit`, then `claude` again). Type `/wholesaler` and you'll see all seven tools: `/wholesaler:property-recon`, `/wholesaler:comp-analyzer`, and the rest. You can also just ask in plain English and Claude picks the right one.
+
+To get new tools and fixes later, run `/plugin marketplace update rankgrid-wholesaler`.
+
+#### Prefer to copy the files yourself?
+
+1. Open your terminal and navigate to wherever you want to keep projects:
+   ```bash
+   cd ~/Documents
+   ```
+
+2. Clone this repo:
+   ```bash
+   git clone https://github.com/miron-tech/wholesaler-claude-skills.git
+   ```
+
+3. Copy the tools into your project folder. You need three pieces: the skills (`.claude`), `CLAUDE.md`, and the `deals` folder (where your deal data is saved):
+   ```bash
+   mkdir -p ~/Documents/my-wholesale-deals
+   cp -r wholesaler-claude-skills/.claude wholesaler-claude-skills/deals wholesaler-claude-skills/CLAUDE.md ~/Documents/my-wholesale-deals/
+   ```
+
+   Already have a `CLAUDE.md` in that folder? Don't overwrite it. Paste the contents of ours at the bottom of yours instead.
+
+   The tools install as real Claude Code skills in `.claude/skills/`. Start Claude Code in the folder and type `/` to see them (`/property-recon` and the rest, without the `wholesaler:` prefix), or just ask in plain English and Claude picks the right one.
+
+---
+
+## Step 3: Use It
+
+1. Open Claude Code inside your deals folder. Add `--chrome` if you installed the Chrome extension, so Claude can use it for county lookups:
+   ```bash
+   cd ~/Documents/my-wholesale-deals
+   claude --chrome
+   ```
+
+2. Give it an address:
+   ```
+   Run property recon on 4821 Cedar Ln, Memphis TN 38118
+   ```
+
+3. Add any context you have to get better results:
+   ```
+   Run property recon on 4821 Cedar Ln, Memphis TN 38118. Looks vacant, overgrown yard, mail piling up.
+   ```
+
+Use a real address you're working. The ones in this guide only show the format.
+
+Claude pulls the listing facts, comps, market data, and red flags, plus owner, tax, and lien records when Chrome is on. It takes a few minutes. Anything it couldn't reach is marked in the report with the exact link to check, and fields from search snippets are marked **(unverified)**.
+
+---
+
+## Optional Upgrades
+
+Everything above works on its own. These make the data faster and more complete, and the tools use them automatically once they're connected.
+
+| Upgrade | Cost | What it adds |
+|---------|------|--------------|
+| Perplexity API key | ~$5 to start (prepaid credits) | Faster market data, comps, and neighborhood context |
+| Firecrawl API key | Free (500 credits, no card needed) | Reliable Redfin, Zillow, and county page scraping (those sites often block the built-in reader) |
+| Claude in Chrome extension | Free | Recommended (see above). Fills out county assessor and tax forms automatically |
+
+### Upgrade A: Perplexity API Key
 
 Perplexity lets Claude search the internet for property data, neighborhood info, and comparable sales. This is what makes the tool pull live data instead of asking you to look things up.
 
 **Important:** A Perplexity Pro chat subscription ($20/month) is NOT the same thing as API access. You need API credits, which are billed separately.
 
-### How to get the key
+#### How to get the key
 
 1. Go to [perplexity.ai](https://www.perplexity.ai/) and create an account (Google sign-in is fastest)
 2. Once logged in, go to [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api)
@@ -75,15 +156,13 @@ Perplexity lets Claude search the internet for property data, neighborhood info,
 7. **Copy the key immediately** — it starts with `pplx-` and looks like `pplx-abc123def456...`
    - You will NOT be able to see it again after you close this screen. If you lose it, just generate a new one.
 
-Save this key somewhere — you'll paste it into a config file in Step 5.
+Save this key somewhere — you'll paste it into a config file in Upgrade D.
 
----
-
-## Step 3: Get Your Firecrawl API Key
+### Upgrade B: Firecrawl API Key
 
 Firecrawl lets Claude scrape websites like Redfin, Zillow, and county tax records. It reads the data off those pages so Claude can analyze it.
 
-### Create your account
+#### Create your account
 
 1. Go to [firecrawl.dev](https://www.firecrawl.dev/) and click **"Start for free"** (or go directly to [firecrawl.dev/signin](https://www.firecrawl.dev/signin))
 2. Make sure you're on the **"Sign Up"** tab at the top — not "Log In"
@@ -94,7 +173,7 @@ Firecrawl lets Claude scrape websites like Redfin, Zillow, and county tax record
 4. You might see a CAPTCHA checkbox — just check the box and complete it if it pops up
 5. No credit card needed to create an account
 
-### Get your API key
+#### Get your API key
 
 1. After signing up, you'll land on your **Dashboard** at [firecrawl.dev/app](https://www.firecrawl.dev/app)
 2. Your API key is shown right on the main dashboard screen — look for a string that starts with `fc-`
@@ -102,7 +181,7 @@ Firecrawl lets Claude scrape websites like Redfin, Zillow, and county tax record
 4. Click the **copy icon** next to the key to copy it
 5. The key looks like `fc-a1b2c3d4e5f6...` — save it somewhere safe
 
-### Free credits and adding money
+#### Free credits and adding money
 
 **You start with 500 free credits** — no credit card needed. One credit = one page scraped. Each property lookup uses about 5-10 credits (Redfin listing, tax records, etc.), so 500 credits gets you roughly 50-100 property lookups.
 
@@ -123,17 +202,15 @@ When your free credits run out, you'll need to upgrade:
 
 **Heads up:** Free credits are a one-time allotment, not monthly. Once they're gone, they're gone. There's no pay-per-use option — you have to pick a monthly plan when you need more.
 
-Save your API key somewhere — you'll paste it into a config file in Step 5.
+Save your API key somewhere — you'll paste it into a config file in Upgrade D.
 
----
-
-## Step 4: Install Claude in Chrome (Optional)
+### Upgrade C: Claude in Chrome (recommended)
 
 County assessor and tax websites use interactive forms — dropdown menus, search buttons, multi-page results. Normal web scrapers can't handle these. The Claude in Chrome extension lets Claude actually use your browser: fill in forms, click buttons, and read the results.
 
 **Without it**, Property Recon still works — Claude will give you the county website URL and tell you what to search manually. **With it**, Claude does the county lookup automatically.
 
-### How to install
+#### How to install
 
 1. Open **Google Chrome** on your computer (this only works in Chrome)
 2. Go to the [Chrome Web Store listing](https://chromewebstore.google.com/detail/claude-in-chrome/agkjboahgnlkpcanbedmmbgpnlihkiij)
@@ -141,15 +218,13 @@ County assessor and tax websites use interactive forms — dropdown menus, searc
 4. Click **"Add extension"** in the popup
 5. That's it — the extension runs in the background when Claude Code needs it
 
-No configuration needed. Claude Code detects it automatically.
+Then start Claude Code with `claude --chrome` so it can use the extension.
 
----
-
-## Step 5: Connect Your API Keys
+### Upgrade D: Connect Your API Keys
 
 Now you need to tell Claude Code where to find your Perplexity and Firecrawl keys.
 
-### Option A: Add them once for every project (recommended)
+#### Option A: Add them once for every project (recommended)
 
 Run these two commands in your terminal (Terminal on Mac, PowerShell on Windows). Replace the keys with yours:
 
@@ -160,7 +235,7 @@ claude mcp add --scope user firecrawl -e FIRECRAWL_API_KEY=fc-your-key-here -- n
 
 `--scope user` saves them to your user config (`~/.claude.json`), so they're available in every folder. You need [Node.js](https://nodejs.org/) installed for `npx` to work. Restart Claude Code after adding them.
 
-### Option B: Project-only config
+#### Option B: Project-only config
 
 If you only want these tools available in one project folder, create a file called `.mcp.json` in that folder and paste this (replace the two API keys with yours):
 
@@ -187,7 +262,7 @@ If you only want these tools available in one project folder, create a file call
 
 Save the file and restart Claude Code from inside that folder. The first time, Claude Code asks you to approve the servers in `.mcp.json`. Say yes.
 
-### How to verify it's working
+#### How to verify it's working
 
 1. Start Claude Code (`claude` in your terminal)
 2. Type `/mcp` and press Enter. You should see "perplexity" and "firecrawl" listed as connected
@@ -195,55 +270,9 @@ Save the file and restart Claude Code from inside that folder. The first time, C
 
 ---
 
-## Step 6: Download the Wholesaler Tools
-
-1. Open your terminal and navigate to wherever you want to keep projects:
-   ```bash
-   cd ~/Documents
-   ```
-
-2. Clone this repo:
-   ```bash
-   git clone https://github.com/miron-tech/wholesaler-claude-skills.git
-   ```
-
-3. Copy the tools into your project folder. You need all four pieces: the skills, `CLAUDE.md`, the `_system` folder (report formatting + deal memory rules), and the `deals` folder (where your deal data is saved):
-   ```bash
-   mkdir -p ~/Documents/my-wholesale-deals
-   cp -r wholesaler-claude-skills/.claude wholesaler-claude-skills/_system wholesaler-claude-skills/deals wholesaler-claude-skills/CLAUDE.md ~/Documents/my-wholesale-deals/
-   ```
-
-   Already have a `CLAUDE.md` in that folder? Don't overwrite it. Paste the contents of ours at the bottom of yours instead.
-
-   The tools install as real Claude Code skills in `.claude/skills/`. Start Claude Code in the folder and type `/` to see them (`/property-recon` and the rest), or just ask in plain English and Claude picks the right one.
-
----
-
-## Step 7: Use It
-
-1. Open Claude Code inside your project folder:
-   ```bash
-   cd ~/Documents/my-wholesale-deals
-   claude
-   ```
-
-2. Give it an address:
-   ```
-   Run property recon on 4821 Cedar Ln, Memphis TN 38118
-   ```
-
-3. Add any context you have to get better results:
-   ```
-   Run property recon on 4821 Cedar Ln, Memphis TN 38118. Looks vacant, overgrown yard, mail piling up.
-   ```
-
-Claude will pull owner info, tax records, comps, and red flags. It takes about 1-2 minutes depending on which MCP servers you have connected.
-
----
-
 ## What Property Recon Pulls
 
-| Data | Source | MCP Required |
+| Data | Source | Best With |
 |------|--------|-------------|
 | Owner name, mailing address | County assessor (via Chrome or manual) | Chrome (optional) |
 | Assessed value, tax status, delinquency | County assessor + Firecrawl | Firecrawl |
@@ -254,7 +283,7 @@ Claude will pull owner info, tax records, comps, and red flags. It takes about 1
 | Neighborhood data (median values, DOM, crime) | Perplexity | Perplexity |
 | Motivation score (0-25) | Calculated from all signals above | — |
 
-Without any MCP servers, Claude will ask you to provide the data manually and still calculate the motivation score.
+No upgrades connected? Claude uses built-in web search for all of it. For county records behind an interactive form, it gives you the exact link and what to search, and still calculates the motivation score.
 
 ---
 
@@ -287,11 +316,11 @@ I have property photos in ~/Downloads/seller-photos/. Run a rehab estimate for 4
 
 Works best after Property Recon — it uses the property details (year built, foundation type, HVAC type) to make smarter estimates.
 
-**MCP needed:** Depends on your photo source. Listing photos need Chrome + Firecrawl. Local folder photos need nothing — Claude reads images directly. All sources use Perplexity for local contractor costs.
+**Best with:** Depends on your photo source. Local folder photos need nothing extra, because Claude reads images directly. Listing photos need the Chrome extension so Claude can see the gallery. Without it, save the listing photos to a folder and point Claude at that. Local contractor costs come from built-in web search, or from Perplexity if it's connected.
 
 ### What Rehab Estimator Analyzes
 
-| Zone | What It Covers | MCP Required |
+| Zone | What It Covers | Best With |
 |------|---------------|-------------|
 | Roof, Exterior & Envelope | Roof, siding, windows, doors, yard, fence | Chrome |
 | Electrical & HVAC | Panel, wiring, heating, cooling, fixtures | Chrome |
@@ -331,7 +360,7 @@ Works best after Property Recon — it uses the property details (beds, baths, s
 
 ### What Comp Analyzer Pulls
 
-| Data | Source | MCP Required |
+| Data | Source | Best With |
 |------|--------|-------------|
 | Recent comparable sales (addresses, prices, details) | Perplexity search | Perplexity |
 | Detailed comp data (sqft, beds, baths, sale date, DOM, condition) | Redfin/Zillow scrape | Firecrawl |
@@ -368,7 +397,7 @@ Probate lead — daughter inherited the house, sounds overwhelmed. What's the ri
 
 Works best after Property Recon — it uses your intel (tax status, ownership length, Redfin estimate) to calibrate the coaching. But you can run it standalone with just the conversation.
 
-**MCP needed:** None — this skill runs standalone. Enhanced by Property Recon and Comp Analyzer data when available.
+**Best with:** Nothing extra. This skill runs standalone and gets sharper when Property Recon and Comp Analyzer data is available.
 
 ---
 
@@ -405,7 +434,7 @@ Seller is free and clear on a house worth $180K. She wants income, not a lump su
 
 Works best after Property Recon and Comp Analyzer — uses the mortgage data, ARV, and repair totals from those reports. But you can run it standalone with the details you have.
 
-**MCP needed:** Perplexity (pulls current mortgage rates and rental rates so the math is based on real numbers, not assumptions).
+**Best with:** Nothing extra. It pulls current mortgage and rental rates with built-in web search, so the math runs on real numbers. Perplexity makes those lookups faster.
 
 ### What Creative Finance Structurer Analyzes
 
@@ -447,7 +476,7 @@ Stack rank my pipeline. I have 20 hours this week and need to close 1 deal this 
 
 Works best after you've run Property Recon and Comp Analyzer on your deals — it uses that data automatically. But you can run it with just the basics (address, status, asking price, ARV guess) and it'll still tell you where to focus.
 
-**MCP needed:** Perplexity (market data, ARV verification, rental rates for creative deals). Firecrawl optional for deep comp verification on thin-spread deals.
+**Best with:** Nothing extra. It verifies ARVs and rental rates with built-in web search. Perplexity speeds that up, and Firecrawl adds deeper comp checks on thin-spread deals.
 
 ### What Deal Stacker Produces
 
@@ -475,13 +504,19 @@ Close your terminal and open a new one. If it still doesn't work, the install ma
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 ```
 
+**`/plugin` command not found or the install fails**
+Update Claude Code first: run `claude update` in your terminal, then try the two `/plugin` commands again. Still stuck? Use the "Prefer to copy the files yourself?" steps in Step 2.
+
+**The tools don't show up after installing**
+Restart Claude Code (type `/exit`, then `claude`). Run `/plugin` to check that `wholesaler` is installed and enabled.
+
 **Perplexity or Firecrawl not connecting**
 - Make sure you fully quit and restarted Claude Code after adding your keys
 - If you used a `.mcp.json` file, make sure the JSON is valid (no trailing commas, matching brackets)
 - Check that your Perplexity account has credits loaded
 
 **"No MCP servers found"**
-Run `claude mcp list` in your terminal to see what's configured. If nothing shows up, add the servers again with the `claude mcp add --scope user ...` commands from Step 5. If you used a project `.mcp.json`, make sure it sits in the folder you start `claude` from and that you approved it when Claude Code asked.
+Run `claude mcp list` in your terminal to see what's configured. If nothing shows up, add the servers again with the `claude mcp add --scope user ...` commands from Upgrade D. If you used a project `.mcp.json`, make sure it sits in the folder you start `claude` from and that you approved it when Claude Code asked.
 
 **Chrome extension not working**
 Make sure you're using Google Chrome (not Safari, Firefox, or Edge). The extension needs to be installed and enabled in Chrome's extension settings.
@@ -501,7 +536,7 @@ The free tier gives you 500 one-time credits. Once they're used up, you'll need 
 
 - Agents doing retail listings (these are built for off-market acquisitions)
 - Anyone expecting a fully automated deal machine (you still close deals — Claude does the research)
-- People who aren't willing to set up Claude Code and MCP servers (it takes about 15 minutes)
+- People who aren't willing to install Claude Code (it takes about 5 minutes)
 
 ---
 

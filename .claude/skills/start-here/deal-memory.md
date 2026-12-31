@@ -15,7 +15,7 @@ and accumulates as you work deals.
 
 Skills reference this file with:
 ```
-Read ./deals/ per _system/deal-memory.md
+Read ./deals/ per the rules in this file
 ```
 
 ---

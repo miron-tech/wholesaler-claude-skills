@@ -1,0 +1,11 @@
+{
+  "name": "wholesaler",
+  "version": "1.1.0",
+  "description": "Claude Code skills for real estate wholesalers: property recon from one address, comps and ARV, photo-based rehab estimates, creative finance structures, seller conversation coaching, and pipeline ranking. Works with built-in web search; Perplexity, Firecrawl, and Claude in Chrome are optional upgrades.",
+  "author": {"name": "RankGrid", "url": "https://rankgrid.ai"},
+  "homepage": "https://github.com/miron-tech/wholesaler-claude-skills",
+  "repository": "https://github.com/miron-tech/wholesaler-claude-skills",
+  "license": "MIT",
+  "keywords": ["real-estate", "wholesaling", "comps", "arv", "rehab-estimate", "creative-finance", "rankgrid"],
+  "skills": "./.claude/skills/"
+}

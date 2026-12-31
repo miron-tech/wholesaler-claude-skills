@@ -1,0 +1,13 @@
+{
+  "name": "rankgrid-wholesaler",
+  "description": "RankGrid's free Claude Code skills for real estate wholesalers.",
+  "owner": {"name": "RankGrid", "url": "https://rankgrid.ai"},
+  "plugins": [
+    {
+      "name": "wholesaler",
+      "source": "./",
+      "description": "Property recon, comps and ARV, rehab estimates, creative finance, seller coaching, and deal ranking for real estate wholesalers.",
+      "category": "business"
+    }
+  ]
+}

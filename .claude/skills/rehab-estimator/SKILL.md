@@ -9,12 +9,26 @@ description: "Generate a photo-based rehab estimate for any property. Accepts ph
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 - **Claude in Chrome MCP** — for browsing Redfin/Zillow photo galleries (not needed if using local photos or Google Drive)
 - **Perplexity MCP** — local contractor cost data, material pricing by market, cost adjustments
 - **Firecrawl MCP** — finding correct Redfin/Zillow listing URLs (not needed if using local photos or Google Drive)
 
 > **No listing? No problem.** This skill works with three photo sources: (1) Listing sites like Redfin/Zillow via Chrome, (2) a folder of photos on your computer, or (3) photos shared via Google Drive link. If you drove for dollars and took photos on your phone, just drop them in a folder and point Claude at it.
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:redfin.com` or `site:zillow.com` plus the address. |
+| Claude in Chrome | WebFetch the county page if it's a plain page. If it's an interactive search form, give the user the exact URL and what to type, then continue with the rest of the report. |
+
+Redfin and Zillow often block WebFetch. If both block you, try Realtor.com and Homes.com, use the facts shown in search result snippets, and mark those fields **(unverified)** in the report.
+
+**Listing photos without Chrome:** WebFetch returns page text, not the photos, so you can't grade condition from a listing URL alone. Ask the user to save the listing photos to a folder (Option B) or share a Google Drive link, and use the listing text (year built, description, remarks) to start the estimate while you wait.
+
+When any fallback was used, end the report with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 

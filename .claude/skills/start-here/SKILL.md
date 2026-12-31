@@ -20,9 +20,9 @@ Your job:
 4. Chain skills together for complete deal analysis
 5. Track everything in deal memory so the system compounds
 
-Read ./deals/ per _system/deal-memory.md
+Read ./deals/ per `deal-memory.md` (in this skill's folder)
 
-Follow all output formatting rules from _system/output-format.md
+Follow all output formatting rules from `output-format.md` (in this skill's folder). Every skill's report follows it.
 
 ---
 
@@ -293,26 +293,23 @@ Hard rules the orchestrator never violates:
 
 ---
 
-## MCP Server Detection
+## Tool Detection
 
-On first run, check which MCP servers are available:
+Built-in web search (WebSearch) and page reading (WebFetch) are always available, so every skill works with no setup. Perplexity, Firecrawl, and the Chrome extension are optional upgrades. On first run, show which upgrades are connected:
 
 ```
   TOOL STATUS
 
-  ├── Perplexity         ✓ connected (market data, comps)
-  ├── Firecrawl          ✓ connected (Redfin/Zillow scraping)
-  ├── Chrome Extension   ✓ connected (county assessor/trustee)
-  └── Playwright         ○ available (browser automation)
+  ├── Web search + page reader   ✓ built in (always on)
+  ├── Perplexity                 ✓ connected (faster market data, comps)
+  ├── Firecrawl                  ○ not connected (optional)
+  │   Adds: reliable Redfin/Zillow scraping (they often block the built-in reader)
+  └── Chrome Extension           ○ not connected (recommended, free)
+      Adds: owner, tax, and lien lookups on county sites (start with `claude --chrome`)
+      → Setup steps: README, "Optional upgrades"
 ```
 
-If a required MCP is missing, show what's affected:
-
-```
-  ├── Perplexity         ✗ not connected
-  │   Affects: comps, neighborhood data, county URLs
-  │   → See README for setup instructions
-```
+Never block on a missing upgrade. Run the skill with the built-in tools and say which fields would be deeper with the upgrade.
 
 ---
 
@@ -323,7 +320,7 @@ On every invocation of /start-here:
 - [ ] Check for ./deals/ directory
 - [ ] If exists: scan pipeline.md, check for stale deals
 - [ ] If not: create directory structure
-- [ ] Check MCP server availability
+- [ ] Check which optional upgrades are connected (never block on them)
 - [ ] Detect user intent from their message
 - [ ] Route to the correct skill (or show pipeline status)
-- [ ] Follow output format from _system/output-format.md
+- [ ] Follow output format from `output-format.md` in this skill's folder

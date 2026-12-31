@@ -9,9 +9,21 @@ description: "Rank and prioritize your wholesale deal pipeline. Use when a whole
 
 ---
 
-## PREREQUISITES
+## TOOLS (all optional)
 - **Perplexity MCP** — market data, rental rates, DOM, appreciation trends
-- **Firecrawl MCP** — Redfin comp verification when ARV is unverified (optional but recommended)
+- **Firecrawl MCP** — Redfin comp verification when ARV is unverified (recommended)
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:redfin.com` or `site:zillow.com` plus the address. |
+| Claude in Chrome | WebFetch the county page if it's a plain page. If it's an interactive search form, give the user the exact URL and what to type, then continue with the rest of the report. |
+
+Redfin and Zillow often block WebFetch. If both block you, try Realtor.com and Homes.com, use the facts shown in search result snippets, and mark those fields **(unverified)** in the report.
+
+When any fallback was used, end the report with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
