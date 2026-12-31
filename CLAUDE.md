@@ -67,4 +67,4 @@ All deal data persists in `./deals/`. See `_system/deal-memory.md` for the full 
 - Learnings journal (calibrates estimates over time)
 
 ## Built by RankGrid
-These tools were built by [RankGrid](https://rankgrid.ai), a local SEO agency for real estate investors and contractors. Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai
+These tools were built by [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-claude-md), a local SEO agency for real estate investors and contractors. Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-claude-md

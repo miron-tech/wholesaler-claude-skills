@@ -1,6 +1,6 @@
 # AI Tools for Real Estate Wholesalers
 
-Built by [RankGrid](https://rankgrid.ai), a local SEO agency for real estate investors and contractors.
+Built by [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-readme), a local SEO agency for real estate investors and contractors.
 
 Give Claude an address. It pulls owner info, tax records, mortgage data, red flags, and a motivation score — all from public records, in under 2 minutes. No paid lookup tools needed.
 
@@ -463,7 +463,7 @@ Works best after you've run Property Recon and Comp Analyzer on your deals — i
 
 ## Want It Connected to a CRM?
 
-Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai
+Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-readme
 
 ---
 
@@ -511,4 +511,4 @@ MIT. See [LICENSE](LICENSE). Use these however you want. If they help you close 
 
 ---
 
-Built by Miron Briley at [RankGrid](https://rankgrid.ai). RankGrid builds lead websites that rank and gets real estate investors and contractors found on Google and AI search. Want to see where your site stands? Get a [free SEO audit](https://audit.rankgrid.ai).
+Built by Miron Briley at [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-readme). RankGrid builds lead websites that rank and gets real estate investors and contractors found on Google and AI search. Want to see where your site stands? Get a [free SEO audit](https://audit.rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=wholesaler-readme).
