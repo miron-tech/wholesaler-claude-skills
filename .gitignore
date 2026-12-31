@@ -1,0 +1,9 @@
+# Local testing folder
+.claudeskills-testing/
+
+# Your real deal data stays on your machine. Only the empty templates ship.
+deals/*/
+!deals/county-configs/
+!deals/market-profiles/
+deals/preforeclosure-lists/
+.DS_Store
