@@ -21,15 +21,16 @@ Every skill runs on Claude Code's built-in web search and page reader. These mak
 
 | MCP Server | What It Powers | Required? |
 |------------|---------------|-----------|
-| **Perplexity** | Market data, neighborhood intel, property values | Optional |
+| **Claude in Chrome** | County assessor/trustee/recorder lookups (interactive forms) | Recommended (free) |
 | **Firecrawl** | Zillow/Redfin scraping, LLC lookups | Optional |
-| **Claude in Chrome** | County assessor/trustee lookups (interactive forms) | Optional |
+| **Perplexity** | County portal URL discovery, obituary lookups, market context | Optional |
 
 ## Available Skills
 
 | Skill | File | Use When |
 |-------|------|----------|
 | Start Here | `.claude/skills/start-here/SKILL.md` | First run, routing, pipeline status, "what should I do next" |
+| Pre-Foreclosure Scout | `.claude/skills/preforeclosure-scout/SKILL.md` | Pull pre-FC filings from a county, filter by equity + motivation signals, get a ranked lead list |
 | Property Recon | `.claude/skills/property-recon/SKILL.md` | You have an address and need the full picture — owner, value, taxes, liens, motivation score |
 | Comp Analyzer | `.claude/skills/comp-analyzer/SKILL.md` | You need comps, ARV, and a defensible number to make offers or build deal packages |
 | Rehab Estimator | `.claude/skills/rehab-estimator/SKILL.md` | You have a listing with photos and need repair cost estimates across 3 scenarios |
@@ -39,7 +40,7 @@ Every skill runs on Claude Code's built-in web search and page reader. These mak
 
 ## Skill Chain
 ```
-/property-recon → /comp-analyzer → /rehab-estimator → /creative-finance → /conversation-coach → /deal-stacker
+/preforeclosure-scout → /property-recon → /comp-analyzer → /rehab-estimator → /creative-finance → /conversation-coach → /deal-stacker
 ```
 
 ## Routing
@@ -47,6 +48,7 @@ Every skill runs on Claude Code's built-in web search and page reader. These mak
 The orchestrator (`.claude/skills/start-here/SKILL.md`) handles all routing. Quick reference:
 
 ```
+IF user says "pre-foreclosure" or "preforeclosure" or "foreclosure list" or "lis pendens" or "NOD" or "pull a list" → /preforeclosure-scout
 IF user provides an address → Check ./deals/ for existing data, then /property-recon
 IF user says "rehab" or "estimate" or provides photos → /rehab-estimator
 IF user says "comps" or "ARV" or "value" → /comp-analyzer

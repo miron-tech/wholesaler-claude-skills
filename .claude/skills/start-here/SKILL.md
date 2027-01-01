@@ -36,6 +36,7 @@ Every skill in the system, what it does, and where it sits in the chain.
   Skill                    Purpose                         Status
   ─────────────────────────────────────────────────────────────
   /start-here              Orchestrate, route, prioritize  v1.0
+  /preforeclosure-scout    Pull + filter pre-FC lists      v1.0
   /property-recon          Full property intel from address v1.0
   /rehab-estimator         Photo-based repair estimates    v1.0
   /comp-analyzer           Comparable sales + ARV          v1.0
@@ -53,6 +54,8 @@ Skills build on each other. Each step feeds data to the next.
 ```
   DEAL ANALYSIS CHAIN
 
+  /preforeclosure-scout    Pull county filings, filter by equity + signals
+       │
   /property-recon          Property details, owner, taxes, motivation
        │
   /comp-analyzer           Comps, ARV, as-is value
@@ -78,7 +81,8 @@ prior skills. Do not dump everything into every skill.
 
 | Skill | Receives | Does NOT Receive |
 |-------|----------|------------------|
-| /property-recon | market-profiles/{zip}.md, county-configs/{county}.md | rehab data, comps, deal stacker scores |
+| /preforeclosure-scout | county-configs/{county}-county-{st}.md, pipeline.md (avoid duplicates) | recon data, rehab, comps, deal scores |
+| /property-recon | preforeclosure-scout summary (address, score, signals, equity est, urgency) if scout was run; market-profiles/{zip}.md, county-configs/{county}.md | full scout report, rehab data, comps, deal stacker scores |
 | /rehab-estimator | recon.md (year built, foundation, HVAC, sqft, beds/baths), market-profiles/{zip}.md (cost adjustment) | full comp analysis, conversation scripts, pipeline scores |
 | /comp-analyzer | recon.md (address, beds/baths, sqft, condition), market-profiles/{zip}.md | rehab estimates, conversation scripts, pipeline data |
 | /creative-finance | recon.md (owner info, tax status, mortgage), rehab.md (repair totals only), comps.md (ARV only) | full comp details, conversation scripts, photo analysis |
@@ -135,6 +139,10 @@ Parse the user's request and route to the right skill.
 ### Primary Router
 
 ```
+IF user says "pre-foreclosure" or "preforeclosure" or "foreclosure list"
+  or "lis pendens" or "NOD" or "pull a list" or "trustee sale list" →
+  Route to /preforeclosure-scout
+
 IF user provides an address (any format) →
   Check if address exists in ./deals/
   IF exists → Show existing data, offer update or next skill

@@ -29,7 +29,10 @@ Read ./deals/ per the rules in this file
   market-profiles/
     {zip}.md                <- Cached neighborhood data by ZIP code
   county-configs/
-    {county-state}.md       <- Assessor URLs, form fields, quirks
+    {county}-county-{st}.md       <- Assessor URLs, form fields, quirks
+  preforeclosure-lists/
+    {county}-county-{st}-{date}.md     <- Filtered + scored pre-FC lead list
+    {county}-county-{st}-{date}-raw.md <- Raw unfiltered filings (archive)
   {address-slug}/
     recon.md                <- Property Recon output
     rehab.md                <- Rehab Estimator output
@@ -52,7 +55,7 @@ the data here. Next time any property in 38118 is researched, the
 skill checks for cached data first.
 
 **County config files** (reusable across deals):
-`county-configs/{county-state}.md` — assessor/trustee URLs, form
+`county-configs/{county}-county-{st}.md` — assessor/trustee URLs, form
 field names, search quirks, and known limitations. Updated every
 time a skill successfully navigates a county site.
 
@@ -79,6 +82,7 @@ Each skill declares what it reads from deal memory:
 
 | Skill | Reads |
 |-------|-------|
+| /preforeclosure-scout | county-configs/{county}-county-{st}.md (recorder/probate URLs), market-profiles/{zip}.md (market context), pipeline.md (avoid duplicating leads already in pipeline) |
 | /property-recon | market-profiles/{zip}.md, county-configs/{county}.md, pipeline.md (to check if address already researched) |
 | /rehab-estimator | {address}/recon.md (property details, year built, foundation), market-profiles/{zip}.md (cost adjustment) |
 | /comp-analyzer | {address}/recon.md (property details, comps), market-profiles/{zip}.md |
@@ -135,7 +139,7 @@ IF no market profile →
 ### 6. Use county configs
 
 Before navigating a county assessor/trustee site, check
-`./deals/county-configs/{county-state}.md`. If it exists, use the
+`./deals/county-configs/{county}-county-{st}.md`. If it exists, use the
 saved URLs, form field names, and quirks instead of searching
 from scratch.
 
@@ -160,7 +164,7 @@ After pulling neighborhood data for a ZIP code:
 ### County Config Cache
 
 After successfully navigating a county site:
-1. Write to `./deals/county-configs/{county-state}.md`
+1. Write to `./deals/county-configs/{county}-county-{st}.md`
 2. Include: assessor URL, trustee URL, form field names,
    search-by options, known quirks, date verified
 

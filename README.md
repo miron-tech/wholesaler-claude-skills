@@ -75,7 +75,7 @@ Inside Claude Code, run these two commands, one at a time:
 /plugin install wholesaler@rankgrid-wholesaler
 ```
 
-Restart Claude Code (type `/exit`, then `claude` again). Type `/wholesaler` and you'll see all seven tools: `/wholesaler:property-recon`, `/wholesaler:comp-analyzer`, and the rest. You can also just ask in plain English and Claude picks the right one.
+Restart Claude Code (type `/exit`, then `claude` again). Type `/wholesaler` and you'll see all eight tools: `/wholesaler:preforeclosure-scout`, `/wholesaler:property-recon`, `/wholesaler:comp-analyzer`, and the rest. You can also just ask in plain English and Claude picks the right one.
 
 To get new tools and fixes later, run `/plugin marketplace update rankgrid-wholesaler`.
 
@@ -263,6 +263,30 @@ Save the file and restart Claude Code from inside that folder. The first time, C
 1. Start Claude Code (`claude` in your terminal)
 2. Type `/mcp` and press Enter. You should see "perplexity" and "firecrawl" listed as connected
 3. If you don't see them, run `claude mcp list` in your terminal, double-check your key formatting, and restart Claude Code
+
+---
+
+## Pre-Foreclosure Scout
+
+Name a county and Claude pulls the recent pre-foreclosure filings, cuts every property without real equity, and ranks what's left by how motivated the owner is likely to be. You get a short call list instead of a 100-name spreadsheet.
+
+```
+Pull pre-foreclosures for Dallas County TX, last 60 days
+```
+
+| Step | What it does |
+|------|--------------|
+| Pull | Recent lis pendens or trustee-sale notices from the county (the free source, current to the day) |
+| Equity gate | Drops anything under 40% estimated equity (you can change the number) |
+| Motivation stack | Single on title, owned 10+ years, owner likely 50+, deceased owner, probate filed, absentee or vacant |
+| Score | 0-34 points, sorted into call today / call this week / mail only |
+| Hand-off | Top leads go to your pipeline and straight into Property Recon |
+
+Already have a list from a list service? Paste it or drop in the CSV and it skips the pull.
+
+**Best with:** Claude in Chrome. Most county recorder searches are interactive forms. Without Chrome, Claude looks for the county's published foreclosure PDF or list page first (Bexar and Dallas County, TX publish one). If the county only has a search form, it gives you the link and exactly what to enter, and you paste the results back.
+
+Equity numbers are estimates from public data, not a title search. Many states regulate buying from owners in foreclosure, and calls must follow Do Not Call rules. Check with a local real estate attorney before you start calling.
 
 ---
 
